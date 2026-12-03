@@ -1,0 +1,503 @@
+<title>FPG Design Studio C</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VERSION C · refined to the Figma dev frame "08 · Design Studio" (Ready for Dev)
+   1 hero film → folds straight into the statement square (no pause) → statement stays put while
+   2 how it works slides up over it → 3 what we offer (scrubbed carousel, settles on each service)
+   → 4 made in the open → 5 product range (button stays in view) → 6 teams → FPG footer
+   TYPE Archivo, FPG text styles · COLOUR FPG variables · GRID 64px margins */
+:root{color-scheme:light;
+ --n0:#fff;--n100:#f3f4f3;--n500:#6d746f;--n600:#4f5651;--n900:#151a16;--n950:#050806;
+ --p400:#31c6d6;--p300:#76e1ed;--p600:#00828e;--p950:#062f34;--s50:#fafaf7;
+ --l700:rgba(255,255,255,.6);--l800:rgba(255,255,255,.8);
+ --ease:cubic-bezier(.65,0,.2,1);--g:64px}
+@media(max-width:1000px){:root{--g:32px}}
+@media(max-width:600px){:root{--g:16px}}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--s50)}
+body{margin:0;background:var(--s50);color:var(--n950);font:16px/24px Archivo,system-ui,sans-serif;overflow-x:clip;transition:background-color .9s var(--ease)}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+section{position:relative}
+.gut{padding-left:max(var(--g),env(safe-area-inset-left,0px));padding-right:max(var(--g),env(safe-area-inset-right,0px))}
+/* FPG text styles */
+.h1{font-weight:500;font-size:clamp(40px,4.45vw,64px);line-height:1.0625;letter-spacing:-.055em;margin:0}
+.h2{font-weight:400;font-size:clamp(36px,3.9vw,56px);line-height:1.07;letter-spacing:-.036em;margin:0}
+.h5{font-weight:400;font-size:clamp(24px,2.2vw,32px);line-height:1.125;margin:0}
+.h6{font-weight:400;font-size:clamp(22px,1.95vw,28px);line-height:1.143;margin:0}
+.h7{font-weight:400;font-size:clamp(20px,1.67vw,24px);line-height:1.167;margin:0}
+.bl{font-size:clamp(17px,1.39vw,20px);line-height:1.4;margin:0}
+.btn{display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 24px;font:500 16px/24px Archivo,sans-serif;text-decoration:none;white-space:nowrap;transition:background .25s,color .25s}
+.btn.pri{background:var(--p400);color:var(--n950)}.btn.pri:hover{background:var(--p300)}
+.btn.ghost{border:1px solid rgba(255,255,255,.5);color:#fff}.btn.ghost:hover{background:#fff;color:var(--p950)}
+.accent{color:var(--p600)}
+
+/* FPG header */
+.nav{position:fixed;left:20px;right:20px;top:calc(20px + env(safe-area-inset-top,0px));z-index:50;display:flex;justify-content:space-between;gap:12px;height:44px;transition:transform .5s var(--ease)}
+.nav.up{transform:translateY(-90px)}
+.nav .bar{display:flex;align-items:center;background:#fff;padding-left:24px;gap:min(30vw,400px)}
+.nav .logo{width:128px;height:28px}
+.nav .links{display:flex;height:44px}
+.nav .links a,.nav .act a{display:flex;align-items:center;gap:6px;padding:0 20px;font-size:14px;text-decoration:none;color:var(--n900)}
+.nav .act{display:flex;gap:4px}
+.nav .act a{background:#fff;padding:0 24px}
+.nav .act a.contact{background:var(--p400);color:var(--n950)}
+@media(max-width:1100px){.nav .bar{gap:24px}}
+@media(max-width:820px){.nav .links,.nav .act .hide-s{display:none}.nav{left:12px;right:12px}}
+
+/* 1 hero film that settles into the statement square */
+.intro{height:600svh}
+.i-stage{position:sticky;top:0;height:100svh;overflow:hidden;background:var(--s50)}
+.i-film{position:absolute;left:0;top:0;width:100%;height:100%;overflow:hidden;background:var(--n950);z-index:2;will-change:left,top,width,height}
+.i-film video{width:100%;height:100%;object-fit:cover}
+.i-film .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,8,6,.35),rgba(5,8,6,.12) 40%,rgba(5,8,6,.2) 65%,rgba(5,8,6,.55))}
+.i-hero{position:absolute;inset:0;z-index:3;color:#fff;pointer-events:none}
+.f-head{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);display:flex;justify-content:space-between;align-items:baseline;gap:24px}
+.f-foot{position:absolute;left:0;right:0;bottom:clamp(28px,5svh,44px);display:flex;justify-content:flex-end;font-size:14px;line-height:20px;color:#fff}
+.f-cap{position:absolute;left:var(--g);bottom:clamp(36px,7svh,64px);max-width:360px;padding-left:22px;border-left:1px solid rgba(255,255,255,.7);font-size:clamp(17px,1.39vw,20px);line-height:1.4;margin:0;opacity:0;transform:translateY(16px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.f-cap.on{opacity:1;transform:none}
+.i-th{position:absolute;width:9.4vw;aspect-ratio:1;overflow:hidden;border-radius:8px;opacity:0;z-index:1}
+.i-th img{width:100%;height:100%;object-fit:cover}
+.i-stmt{position:absolute;left:50%;top:calc(16svh + 9.4vw + 32px);transform:translateX(-50%);width:min(640px,46vw);text-align:center;opacity:0;z-index:1;display:grid;justify-items:center}
+.i-stmt .kick{margin:0 0 20px;color:var(--n500)}
+.i-stmt .big .w{color:#c9cdca}
+.i-stmt .btn{margin-top:28px}
+/* phones: headline stacks at the lower left (as Joby/Lightship); statement like Waabi: square above, photos tucked half off the edges */
+@media(max-width:799px){
+ .intro{height:480svh}
+ .f-head{top:auto;bottom:clamp(40px,8svh,72px);transform:none;flex-direction:column;align-items:flex-start;gap:0}
+ .f-foot{display:none}
+ .f-cap{right:var(--g);max-width:none}
+ .i-th{width:26vw;border-radius:6px}
+ .i-th:nth-child(1){left:-14vw!important;top:7svh!important}
+ .i-th:nth-child(2){left:-14vw!important;top:41svh!important}
+ .i-th:nth-child(3){left:-14vw!important;top:75svh!important}
+ .i-th:nth-child(5){left:88vw!important;top:22svh!important}
+ .i-th:nth-child(6){left:88vw!important;top:56svh!important}
+ .i-th:nth-child(7){left:88vw!important;top:88svh!important}
+ .i-th:nth-child(4),.i-th:nth-child(8){display:none}
+ .i-stmt{width:calc(76vw - 16px);top:calc(14svh + 28vw + 24px)}
+ .i-stmt .kick{margin-bottom:12px}
+ .i-stmt .btn{margin-top:24px}}
+
+/* 2 how it works: slides up over the statement, then the steps move sideways */
+.proc{z-index:5;margin-top:-100svh;background:var(--n900);color:#fff}
+.proc-pin{height:100svh;display:flex;flex-direction:column;justify-content:center;gap:64px;overflow:hidden}
+.proc-head{display:flex;justify-content:space-between;align-items:flex-start;gap:24px}
+.proc-head p{max-width:340px;margin:12px 0 0;color:var(--l700)}
+.proc-track{display:flex;width:max-content}
+.col{width:clamp(280px,30.6vw,440px);border-left:1px solid rgba(255,255,255,.18);padding:0 clamp(20px,2vw,29px) 0 clamp(20px,2vw,28px);display:flex;flex-direction:column}
+.col .num{color:var(--l800)}
+.col h3{margin:48px 0 8px}
+.col p{margin:0;color:var(--l700);max-width:340px;min-height:48px}
+.col figure{margin:48px 0 0;aspect-ratio:383/255;overflow:hidden}
+.col figure img,.col figure video{width:100%;height:100%;object-fit:cover}
+@media(max-height:820px){.proc-pin{gap:40px}.col h3,.col figure{margin-top:32px}}
+/* below 900: same pinned sideways move, one step per screen width */
+@media(max-width:899px){
+ .proc-pin{gap:40px}
+ .proc-head{flex-direction:column;gap:12px}.proc-head p{margin:0}
+ .col{width:78vw;padding:0 20px}
+ .col h3{margin-top:28px}.col p{min-height:72px}.col figure{margin-top:28px}}
+@media(min-width:600px) and (max-width:899px){.col{width:46vw}}
+
+/* 3 what we offer: scrubbed carousel, previous parks top-left, next waits bottom-right */
+.offer{padding-top:112px}
+.w-head{display:flex;justify-content:space-between;align-items:flex-start;gap:24px}
+.w-head p{max-width:420px;margin:0;color:var(--n500)}
+.w-stage{position:sticky;top:0;height:100svh;overflow:hidden}
+.w-img{position:absolute;overflow:hidden;transform-origin:0 0;will-change:transform,clip-path}
+.w-img>div{position:absolute;inset:0;will-change:transform}
+.w-img img{width:100%;height:100%;object-fit:cover}
+.w-txt{position:absolute}
+.w-txt>div{position:absolute;left:0;right:0;top:50%;will-change:transform,opacity}
+.w-txt .n{font-size:14px;line-height:20px;color:var(--n500)}
+.w-txt h3{margin:8px 0 16px}
+.w-txt p{margin:0;color:var(--n600)}
+/* below 1100 the carousel gives way to a plain list (as Joby does on mobile) */
+.w-list{display:none}
+.w-item{display:grid;grid-template-columns:40px minmax(0,1fr);row-gap:20px}
+.w-item figure{grid-column:2;margin:0;aspect-ratio:580/780;overflow:hidden;transform-origin:0 50%;will-change:transform}
+.w-item img{width:100%;height:100%;object-fit:cover;will-change:transform}
+.w-item .n{grid-column:1;font-size:14px;line-height:20px;color:var(--n500);padding-top:6px}
+.w-item .t{grid-column:2;will-change:opacity,transform}
+.w-item h3{margin:0 0 8px}
+.w-item p{color:var(--n600)}
+@media(max-width:1099px){.w-car{display:none}.w-list{display:grid;gap:40px;padding-top:56px;padding-bottom:96px;max-width:620px}}
+@media(max-width:800px){.w-head{flex-direction:column;gap:16px}}
+
+/* 4 made in the open: one film splits into two glass walls */
+.live{color:#fff;background:var(--p950)}
+.live-stage{position:sticky;top:0;height:100svh;overflow:hidden;z-index:0}
+#liveCv{position:absolute;inset:0;width:100%;height:100%}
+#liveVid{position:absolute;width:2px;height:2px;opacity:0;pointer-events:none}
+.l-intro{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;pointer-events:none}
+.l-center{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);display:grid;justify-items:center;gap:28px;width:min(420px,80vw);opacity:0}
+.l-titles,.l-descs{position:relative;width:100%;text-align:center}
+.l-titles{height:36px}.l-descs{height:72px}
+.l-titles>*,.l-descs>*{position:absolute;left:0;right:0;top:0;margin:0;opacity:0;transform:translateY(26px);transition:opacity .3s var(--ease),transform .3s var(--ease)}
+.l-titles>.on,.l-descs>.on{opacity:1;transform:none;transition:opacity .7s var(--ease) .25s,transform .7s var(--ease) .25s}
+.l-descs p{color:var(--l800)}
+.screen{position:relative;width:clamp(180px,15vw,240px);aspect-ratio:3/4;overflow:hidden;background:var(--n950)}
+.screen>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:inset(100% 0 0 0);visibility:hidden;transition:clip-path .9s var(--ease),visibility 0s .9s}
+.screen>.on{clip-path:inset(0 0 0 0);visibility:visible;transition:clip-path .9s var(--ease),visibility 0s 0s}
+.l-marks{position:relative;z-index:1;margin-top:-100svh}
+.l-space{height:var(--h,100svh)}
+.l-block{height:85svh}
+/* below 1000 the walls are thin strips so the title, picture and text fit between them */
+@media(max-width:999px){.l-center{gap:20px}.screen{width:min(200px,52vw)}.l-descs{height:96px}.l-titles{height:32px}}
+/* below 1000: the film with its title, then the four areas stacked */
+
+
+/* 5 product range: cards move sideways, the button stays in view */
+.range{padding-top:112px;padding-bottom:48px}
+.r-head{display:flex;justify-content:space-between;align-items:flex-start;gap:24px}
+.r-head p{max-width:460px;margin:18px 36px 0 0;color:var(--n500)}
+.r-pin{height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:64px;overflow:hidden}
+.r-track{display:flex;gap:12px;width:max-content;padding:0 var(--g);align-self:flex-start}
+.r-card{--h:min(600px,calc(100svh - 236px));position:relative;height:var(--h);width:calc(var(--h) * .8667);overflow:hidden;color:#fff;flex:none}
+.r-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 28%;transition:transform 1.2s var(--ease)}
+.r-card:hover img{transform:scale(1.04)}
+.r-card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,8,6,.38),rgba(5,8,6,0) 30%,rgba(5,8,6,0) 62%,rgba(5,8,6,.79))}
+.r-card .t{position:absolute;left:24px;top:24px;z-index:1;font-weight:500}
+.r-card p{position:absolute;left:24px;right:24px;bottom:24px;z-index:1;max-width:340px}
+@media(max-width:799px){.range{padding-bottom:96px}.r-head{flex-direction:column;gap:16px}.r-head p{margin:0}.r-pin{height:auto;padding-top:40px;gap:40px}
+ .r-track{width:100%;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:var(--g);scrollbar-width:none}.r-track::-webkit-scrollbar{display:none}
+ .r-card{--h:90vw;scroll-snap-align:start}.r-card p{font-size:20px}}
+
+/* 6 teams */
+.teams{padding-bottom:clamp(80px,14vh,160px)}
+.teams-sticky{position:sticky;top:0;height:100svh;display:grid;place-content:center;justify-items:center;text-align:center;gap:20px;padding:0 16px}
+.teams-sticky .bl{max-width:440px;color:var(--n500)}
+.teams-cards{position:relative;z-index:1;margin-top:-62svh;display:flex;flex-direction:column}
+.tcard{width:clamp(230px,20.8vw,300px);margin-bottom:-6vh}
+.tcard:nth-child(4n+1){align-self:flex-start;margin-left:clamp(0px,1vw,20px)}
+.tcard:nth-child(4n+2){align-self:flex-end;margin-right:clamp(0px,8vw,130px);margin-top:-16vh}
+.tcard:nth-child(4n+3){align-self:flex-start;margin-left:clamp(0px,10vw,160px);margin-top:6vh}
+.tcard:nth-child(4n+4){align-self:flex-end;margin-right:clamp(0px,1vw,20px);margin-top:-8vh}
+.tflip{position:relative;transform:rotate(var(--r));perspective:1400px;cursor:pointer}
+.tflip-in{position:relative;transform-style:preserve-3d;transition:transform .9s var(--ease)}
+.tface{border:8px solid #fff;border-radius:8px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#fff}
+.tface img{width:100%;aspect-ratio:284/359;object-fit:cover;border-radius:4px}
+.tback{position:absolute;inset:0;border-radius:8px;background:var(--n950);color:#fff;padding:32px;transform:rotateY(180deg);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.tcard:hover .tflip-in,.tcard.on .tflip-in,.tflip:focus-visible .tflip-in{transform:rotateY(180deg)}
+.tflip:focus-visible{outline:2px solid var(--p400);outline-offset:6px}
+.tcap{margin-top:12px}
+.tcap b{display:block;font-weight:500;font-size:16px;line-height:24px}
+.tcap small{display:block;margin-top:4px;font-size:14px;line-height:18px;letter-spacing:.5px;text-transform:uppercase;color:var(--n500)}
+/* below 1000: same sticky title, cards drift over it in one line, one card per scroll (tap to flip) */
+@media(max-width:999px){
+ .teams-cards{margin-top:-58svh}
+ .tcard:nth-child(n){width:min(64vw,340px);margin:0 0 42svh;align-self:center}
+ .tcard:nth-child(odd){position:relative;left:-5vw}.tcard:nth-child(even){position:relative;left:5vw}
+ .tback{padding:24px}}
+
+/* FPG footer with the visit + enquiry CTA */
+.foot{background:var(--p950);color:#fff;position:relative;overflow:hidden}
+.foot-cta{text-align:center;padding-block:clamp(110px,16vh,160px) 72px;display:grid;justify-items:center;gap:20px}
+.foot-cta p{margin:0;max-width:480px;color:var(--l800)}
+.foot-cta .btns{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:8px}
+.dash{display:block;width:100%;height:60px}
+.card-w{background:#fff;color:var(--n900);margin-top:20px;overflow:hidden;padding:40px 48px 0;display:grid;gap:40px}
+.f-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.8fr);gap:40px}
+.f-brand p{color:var(--n600);max-width:400px;margin:20px 0 24px}
+.f-cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.f-cols h4{margin:0 0 16px;font-weight:400;font-size:14px;color:var(--n600)}
+.f-cols a{display:block;font-size:14px;line-height:20px;text-decoration:none;margin-bottom:12px}
+.f-bot{display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
+.f-bot small{font-size:16px;color:var(--n600);padding-bottom:36px}
+.f-bot .bigfpg{width:min(705px,55%);height:auto;margin-bottom:-9%}
+@media(max-width:900px){.f-top{grid-template-columns:1fr}.f-cols{grid-template-columns:repeat(2,minmax(0,1fr))}.card-w{padding:28px 20px 0}.f-bot{flex-direction:column;align-items:flex-start}.f-bot .bigfpg{width:100%}}
+.note{font-size:12px;color:#9ca29e;text-align:center;padding:14px 16px;background:#fff;margin:0}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<header class="nav" id="nav">
+ <div class="bar">
+  <a href="#top" aria-label="Fashion Power Group"><img class="logo" src="media/fpg-logo.svg" alt=""></a>
+  <nav class="links" aria-label="Main"><a href="#top">Home</a><a href="#top">Company <svg width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" stroke="currentColor" fill="none"/></svg></a><a href="#top">News</a></nav>
+ </div>
+ <div class="act"><a href="#range" class="hide-s">Products</a><a href="#top" class="hide-s">Sustainability</a><a href="#enquire" class="contact">Contact</a></div>
+</header>
+
+<main id="top">
+
+<section class="intro" id="intro" data-bg="off" aria-label="Design Studio">
+ <div class="i-stage">
+  <div id="iThumbs"></div>
+  <div class="i-stmt" id="iStmt"><p class="kick h7">One studio, under one roof.</p><p class="big h6" id="iBig">We built the studio around the buyer, so ideas, fabrics and samples come together in one place and every decision happens in the room, from the first sketch to the approved sample.</p><a class="btn pri" id="iBtn" href="#enquire">Book a Studio Visit</a></div>
+  <div class="i-film" id="iFilm"><video id="filmVid" src="media/tour.mp4" muted playsinline preload="auto"></video><div class="shade" id="iShade"></div></div>
+  <div class="i-hero" id="iHero">
+   <div class="f-head gut" id="fHead"><h1 class="h1">Designed here.</h1><span class="h1" aria-hidden="true">Made here.</span></div>
+   <div class="f-foot gut" id="fFoot"><span>Scroll to step inside</span></div>
+   <p class="f-cap" data-a=".04" data-b=".13">Walk into the studio where your collection is designed, developed and sampled under one roof.</p>
+   <p class="f-cap" data-a=".13" data-b=".22">Designers, pattern makers and sample makers work side by side, so ideas move fast.</p>
+   <p class="f-cap" data-a=".22" data-b=".31">Every decision happens in the room, with you, from first sketch to approved sample.</p>
+  </div>
+ </div>
+</section>
+
+<section class="proc" id="how" data-bg="n900" aria-label="How it works">
+ <div class="proc-pin" id="procPin">
+  <div class="proc-head gut"><h2 class="h2">How it works</h2><p>Six steps from your first brief to an approved sample.</p></div>
+  <div class="proc-track gut" id="track"></div>
+ </div>
+</section>
+
+<section class="offer" id="offer" data-bg="off" aria-label="What we offer">
+ <div class="w-head gut"><h2 class="h2">What we offer</h2><p>An integrated design studio with graphic design, 3D visualization, print and embroidery development, sampling and technical expertise, all under one roof.</p></div>
+ <div class="w-car" id="wCar"><div class="w-stage" id="wStage"><div id="wImgs"></div><div class="w-txt" id="wTxt"></div></div></div>
+ <div class="w-list gut" id="wList"></div>
+</section>
+
+<section class="live" id="live" data-bg="teal" aria-label="Made in the open">
+ <div class="live-stage" id="liveStage">
+  <canvas id="liveCv" aria-hidden="true"></canvas>
+  <video id="liveVid" src="media/sewing.mp4" muted loop playsinline preload="auto"></video>
+  <div class="l-intro gut" id="lIntro"><h2 class="h1">Made in the open.</h2></div>
+  <div class="l-center" id="lCenter">
+   <div class="l-titles" id="lTitles"></div>
+   <div class="screen" id="screen"></div>
+   <div class="l-descs" id="lDescs"></div>
+  </div>
+ </div>
+ <div class="l-marks">
+  <div class="l-space" id="lOpen" style="--h:140svh"></div>
+  <div id="lBlocks"></div>
+  <div class="l-space" id="lClose" style="--h:120svh"></div>
+ </div>
+</section>
+
+<section class="range" id="range" data-bg="off" aria-label="Product range">
+ <div class="r-head gut"><h2 class="h2">Every category,<br><span class="accent">developed in-house.</span></h2><p class="bl">From knitwear to footwear, each line is designed and sampled here, with new seasonal collections ready to make your own.</p></div>
+ <div class="r-pin" id="rPin"><div class="r-track" id="rTrack"></div><a class="btn pri" href="#range">View All Products</a></div>
+</section>
+
+<section class="teams gut" id="teams" data-bg="grey" aria-label="The teams">
+ <div class="teams-sticky"><h2 class="h2" id="tTitle"><span class="accent">The people behind</span><br>every sample.</h2><p class="bl">Specialist designers and makers for every category, working side by side in one studio.</p></div>
+ <div class="teams-cards" id="tcards"></div>
+</section>
+
+</main>
+
+<footer class="foot" id="enquire" aria-label="Footer">
+ <div class="foot-cta gut"><h2 class="h2">Let's Develop Your Next Collection</h2><p>Walk the studio, meet the teams and leave with samples in hand, or send us your brief to get started.</p><div class="btns"><a class="btn pri" href="#enquire">Book a Studio Visit</a><a class="btn ghost" href="#enquire">Start a Development Enquiry</a></div></div>
+ <svg class="dash" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="#31c6d6" stroke-opacity=".55" stroke-dasharray="10 6"><path d="M0 8 C480 22 960 22 1440 8"/><path d="M0 30 H1440"/><path d="M0 52 C480 38 960 38 1440 52"/></g></svg>
+ <div class="gut"><div class="card-w">
+  <div class="f-top"><div class="f-brand"><img src="media/fpg-logo.svg" width="128" height="28" alt="FPG Fashion Power Group"><p>Fashion Power Group (FPG) is a top apparel maker in Bangladesh, providing quality, sustainable fashion to global brands.</p><a class="btn pri" href="#enquire">Contact Us</a></div><div class="f-cols" id="fcols"></div></div>
+  <div class="f-bot"><small>© 2026 Fashion Power Group. All rights reserved.</small><img class="bigfpg" src="media/fpg-big.svg" alt=""></div>
+ </div></div>
+ <p class="note">Prototype version C for internal review · placeholder copy; stock, reference and AI-generated imagery to be replaced</p>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+{
+const THUMBS=[['s-design.jpg',4.4,7.5],['team-knit.jpg',15.6,29.5],['s-colour-match.jpg',4.4,53.5],['team-pattern.jpg',15.6,75.5],['s-embell-texture.jpg',86.2,9.5],['team-fabric.jpg',75,31.5],['s-repeat.jpg',86.2,55.5],['s-fit.jpg',75,77.5]];
+const STEPS=[['Brief','We start with your brief, references and target price, or simply a feeling for the season.','img','team-woven.jpg'],
+ ['Design','Designers sketch the ideas and build the line plan with you.','video','design.mp4'],
+ ['Fabric & Colour','Fabrics, colours and trims are chosen and matched to the brief.','img','team-fabric.jpg'],
+ ['Development','Prints, embroidery and artwork are developed and strike-offs approved.','img','s-placement.jpg'],
+ ['Sampling & Fit','Samples are sewn on our open floor and fitted with your team.','img','team-fit.jpg'],
+ ['Handover','The approved sample becomes the reference for production.','img','s-prod.jpg']];
+const OFFER=[['Graphic Design','Concept, artwork and collection development with a dedicated design team.','s-design.jpg'],
+ ['3D Visualization','Fit, proportion, print scale and colourway, approved before sampling.','s-3d.jpg'],
+ ['Placement Prints','Strategic print designs for front, back, shoulder and sleeve applications.','s-placement.jpg'],
+ ['All-Over Print','Original all-over prints with colourways and production-ready files.','s-aop.jpg'],
+ ['Repeat Engineering','Repeat construction, pattern adjustment and seamless print layouts.','s-repeat.jpg'],
+ ['Colour Matching','Precise colour development and matching against Pantone references.','s-colour-match.jpg'],
+ ['Embroidery Development','Digital design and in-house embroidery sampling, including sequin and bead attachments.','s-embdev.jpg'],
+ ['Embellishment','Beads, sequins and mixed-material applications for added texture and value.','s-embell-texture.jpg']];
+const LIVE=[['Live Printing','Screen and digital printing beside the design team, so strike-offs arrive in days and colours are approved before bulk.','img','s-placement.jpg'],
+ ['Embroidery','Digitising and embroidery developed on site, every stitch tested on fabric and ready for your sign-off.','video','embroidery.mp4'],
+ ['Live Stitching','A sewing floor behind glass, where pattern makers and sample makers bring your samples together in plain sight.','img','s-single.jpg'],
+ ['Sampling & Fit','Proto, fit and pre-production samples made in-house and checked on the form with your team.','img','s-fit.jpg']];
+const RANGE=[['Knitwear','Structure, texture and performance in every gauge.','p-knit.jpg'],['Woven','Shirts, dresses and tailoring, structured and refined.','p-woven.jpg'],['Denim','Fits, washes and finishes for every line.','p-denim.jpg'],['Sweaters','Yarns and stitches developed until the handfeel is right.','p-sweater.jpg'],['Outerwear','Functional, considered pieces for every season.','p-outer.jpg'],['Accessories','The pieces that complete the look.','p-acc.jpg'],['Footwear','Design, material and development under one roof.','p-shoes.jpg']];
+const TEAMS=[['Pattern Making','Pattern room','team-pattern.jpg','“Every size starts here, cut by hand and refined on CAD.”',4],
+ ['Fabric & Trims','Sourcing team','team-fabric.jpg','“We match the fabric to the feeling in your brief.”',-4],
+ ['Woven Design','Design team','team-woven.jpg','“Shirts, dresses and tailoring, from sketch to first sample.”',2],
+ ['Knitwear Design','Design team','team-knit.jpg','“We keep swatching until the handfeel is right.”',-4],
+ ['Fit & Quality','Sample room','team-fit.jpg','“Every sample is checked on the form before you see it.”',3],
+ ['Denim Design','Design team','team-denim.jpg','“Fits, washes and finishes, developed side by side with you.”',-2.5]];
+const FOOT=[['Company',['About Us','Sustainability','Founder Story','Design Studio','Career']],['Products',['Knitwear','Woven Wear','Men’s Wear','Women’s Wear','Sweaters','Kid’s Wear']],['Resources',['Reports & Certifications','News','Download Company Profile']],['Others',['Privacy Policy','Terms of Service','Cookie Settings']]];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],pad=n=>String(n).padStart(2,'0');
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2,lerp=(a,b,t)=>a+(b-a)*t;
+const media=(t,f,alt)=>t==='video'?`<video src="media/${f}" muted loop playsinline preload="metadata"></video>`:`<img src="media/${f}" alt="${alt}">`;
+
+$('#iThumbs').innerHTML=THUMBS.map(t=>`<div class="i-th" style="left:${t[1]}vw;top:${t[2]}svh"><img src="media/${t[0]}" alt=""></div>`).join('');
+$('#iBig').innerHTML=$('#iBig').textContent.split(' ').map(w=>`<span class="w">${w}</span>`).join(' ');
+$('#track').innerHTML=STEPS.map((s,i)=>`<article class="col"><span class="num">${pad(i+1)}</span><h3 class="h6">${s[0]}</h3><p>${s[1]}</p><figure>${media(s[2],s[3],s[0])}</figure></article>`).join('');
+$('#wImgs').innerHTML=OFFER.map(o=>`<div class="w-img"><div><img src="media/${o[2]}" alt="${o[0]}"></div></div>`).join('');
+$('#wTxt').innerHTML=OFFER.map((o,i)=>`<div><span class="n">${pad(i+1)} / ${pad(OFFER.length)}</span><h3 class="h5">${o[0]}</h3><p class="bl">${o[1]}</p></div>`).join('');
+$('#wList').innerHTML=OFFER.map((o,i)=>`<article class="w-item"><figure><img src="media/${o[2]}" alt="${o[0]}" loading="lazy"></figure><span class="n">${pad(i+1)}</span><div class="t"><h3 class="h5">${o[0]}</h3><p class="bl">${o[1]}</p></div></article>`).join('');
+$('#lTitles').innerHTML=LIVE.map(l=>`<h3 class="h5">${l[0]}</h3>`).join('');
+$('#lDescs').innerHTML=LIVE.map(l=>`<p>${l[1]}</p>`).join('');
+$('#screen').innerHTML=LIVE.map(l=>media(l[2],l[3],l[0])).join('');
+$('#lBlocks').innerHTML=LIVE.map((l,i)=>`<div class="l-block" data-i="${i}"></div>`).join('');
+$('#rTrack').innerHTML=RANGE.map(r=>`<article class="r-card"><img src="media/${r[2]}" alt="${r[0]}"><span class="t">${r[0]}</span><p class="h7">${r[1]}</p></article>`).join('');
+$('#tcards').innerHTML=TEAMS.map(t=>`<div class="tcard"><div class="tflip" tabindex="0" style="--r:${t[4]}deg" aria-label="${t[0]}: ${t[3]}"><div class="tflip-in"><div class="tface"><img src="media/${t[2]}" alt=""></div><div class="tback"><p class="h7">${t[3]}</p></div></div></div><div class="tcap"><b>${t[0]}</b><small>${t[1]}</small></div></div>`).join('');
+$('#fcols').innerHTML=FOOT.map(c=>`<div><h4>${c[0]}</h4>${c[1].map(l=>`<a href="#top">${l}</a>`).join('')}</div>`).join('');
+
+/* ---------- what we offer (Joby-style): each service holds, then one eased move hands over.
+   The main picture shrinks into the top-left thumb, the bottom-right thumb grows into the main slot,
+   a new thumb grows out of the bottom-right corner and the old one folds into the top-left corner.
+   Thumbs are windows onto their picture (scale + counter-zoom + clip), not squashed copies. ---------- */
+const wImgs=$$('.w-img'),wIn=wImgs.map(e=>e.firstElementChild),wTxts=$$('#wTxt>div'),wStage=$('#wStage'),wTxt=$('#wTxt'),N=OFFER.length;
+const W_HOLD=.42,W_U=(N-1)+W_HOLD,easeIO=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+const wMap=r=>{const i=Math.floor(r);if(i>=N-1)return N-1;return i+easeIO(clamp((r-i-W_HOLD)/(1-W_HOLD)))};
+let wP=0,wGeo=null;
+const wLayout=()=>{const W=innerWidth,H=wStage.offsetHeight,s=Math.min(W/1440,1),narrow=W<800;
+ let ch=Math.min(H*.86,780*Math.max(s,.75)),cw=ch*580/780;
+ if(narrow){cw=W-32;ch=Math.min(H*.56,cw*1.25)}
+ const cl=(W-cw)/2,ct=narrow?H*.1:(H-ch)/2,k=ch/780,tw=135*k,th=171*k,gap=20*k;
+ const P=(x,y,w,h,z)=>({x,y,w,h,z});
+ const cur=P(cl,ct,cw,ch,1);
+ const prev=narrow?P(cl,ct,0,0,.35):P(cl-gap-tw,ct,tw,th,.35);
+ const next=narrow?P(cl+cw,ct+ch,0,0,.75):P(cl+cw+gap,ct+ch-th,tw,th,.75);
+ const gone=P(prev.x,prev.y,0,0,.35),later=P(next.x+next.w,next.y+next.h,0,0,.75);
+ wGeo={cl,ct,cw,ch,k:[gone,prev,cur,next,later]};
+ wImgs.forEach(e=>Object.assign(e.style,{left:cl+'px',top:ct+'px',width:cw+'px',height:ch+'px'}));
+ const tl=narrow?32:cl+cw+58*ch/780,tr=narrow?32:Math.max(32,parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--g'))||64);
+ Object.assign(wTxt.style,{left:tl+'px',width:(W-tl-tr)+'px',top:(narrow?ct+ch+28:ct)+'px',height:(narrow?160:ch)+'px'});
+ if(narrow)wTxts.forEach(t=>t.style.top='0');else wTxts.forEach(t=>t.style.top='50%');
+ wDraw()};
+const wDraw=()=>{if(!wGeo)return;const {cl,ct,cw,ch,k}=wGeo;
+ wImgs.forEach((e,i)=>{const d=clamp(i-wP,-2,2)+2,a=Math.floor(Math.min(d,3.999)),t=d-a,A=k[a],B=k[a+1];
+  const x=lerp(A.x,B.x,t),y=lerp(A.y,B.y,t),w=lerp(A.w,B.w,t),h=lerp(A.h,B.h,t),z=lerp(A.z,B.z,t);
+  if(w<.5){e.style.visibility='hidden';return}
+  const s=w/cw,clipB=Math.max(0,ch-h/s);
+  e.style.visibility='visible';
+  e.style.transform=`translate3d(${x-cl}px,${y-ct}px,0) scale(${s})`;
+  e.style.clipPath=`inset(0 0 ${clipB}px 0)`;
+  wIn[i].style.transformOrigin=`50% ${(ch-clipB)/2}px`;
+  wIn[i].style.transform=`scale(${Math.min(8,z/s)})`;
+  e.style.zIndex=10-Math.round(Math.abs(i-wP)*2)});
+ /* text: the old lines leave as the move starts, the new ones arrive as the picture lands */
+ const mob=innerWidth<800;
+ wTxts.forEach((e,i)=>{const d=i-wP,o=d>=0?clamp(1-d/.3):clamp(1+d/.22),y=d>=0?d/.3*28:d/.22*28;
+  e.style.opacity=o;e.style.visibility=o>0?'visible':'hidden';e.style.transform=mob?`translateY(${y}px)`:`translateY(calc(-50% + ${y}px))`})};
+
+/* made in the open: title, picture and description change together */
+const sMedia=[...$('#screen').children],lT=[...$('#lTitles').children],lD=[...$('#lDescs').children];let lCur=-2;
+const setL=i=>{if(i===lCur)return;lCur=i;[sMedia,lT,lD].forEach(g=>g.forEach((m,j)=>m.classList.toggle('on',j===i)));sMedia.forEach((m,j)=>{if(m.tagName==='VIDEO'){j===i?m.play().catch(()=>{}):m.pause()}})};
+setL(0);
+const lIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)setL(+e.target.dataset.i)}),{rootMargin:'-50% 0px -50% 0px'});
+$$('.l-block').forEach(b=>lIO.observe(b));
+/* team cards: tap to flip, one at a time */
+$$('.tcard').forEach(c=>c.addEventListener('click',()=>{const on=c.classList.contains('on');$$('.tcard.on').forEach(x=>x.classList.remove('on'));if(!on)c.classList.add('on')}));
+/* videos only play while visible */
+const vio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(v.closest('#screen')&&!v.classList.contains('on'))return;e.isIntersecting?v.play().catch(()=>{}):v.pause()}),{threshold:.01});
+$$('video').forEach(v=>{if(v.id!=='filmVid'&&v.id!=='liveVid')vio.observe(v)});
+const liveVid=$('#liveVid');
+/* made in the open: the film on desktop; phones and tablets use a still from it, same split interaction */
+let liveSrc=liveVid;if(innerWidth<1000){liveSrc=new Image();liveSrc.src='media/sewing-still.jpg';liveVid.removeAttribute('src');liveVid.load()}
+new IntersectionObserver(es=>es.forEach(e=>{e.isIntersecting&&innerWidth>=1000?liveVid.play().catch(()=>{}):liveVid.pause()})).observe($('#live'));
+/* layouts switch at 800 / 900 / 1000 / 1100: reload when the window crosses one so each layout starts clean */
+const bp=()=>[800,900,1000,1100].filter(b=>innerWidth>=b).length;let bpNow=bp(),bpT;
+addEventListener('resize',()=>{clearTimeout(bpT);bpT=setTimeout(()=>{if(bp()!==bpNow)location.reload()},250)});
+
+/* film: load fully so scroll can reach any frame */
+const fv=$('#filmVid');
+fetch('media/tour.mp4').then(r=>r.blob()).then(b=>{fv.src=URL.createObjectURL(b)}).catch(()=>{});
+
+/* made in the open canvas: one film, cut in half, the halves part and meet again */
+const cv=$('#liveCv'),cx=cv.getContext('2d');
+const gpx=()=>parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--g'))||64;
+const drawLive=()=>{const st=$('#liveStage').getBoundingClientRect();if(!st.height||st.bottom<0||st.top>innerHeight)return;
+ const dpr=Math.min(2,devicePixelRatio||1),cw=innerWidth,ch=st.height;
+ if(cv.width!==Math.round(cw*dpr)||cv.height!==Math.round(ch*dpr)){cv.width=Math.round(cw*dpr);cv.height=Math.round(ch*dpr)}
+ cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,cw,ch);
+ const g=gpx(),top=Math.round(ch*.06),W=cw-2*g,H=ch-2*top,half=W/2,narrow=cw<1000?Math.max(28,cw*.07):Math.max(110,cw*.15);
+ const vh=innerHeight,o=$('#lOpen').getBoundingClientRect(),z=$('#lClose').getBoundingClientRect();
+ const s=clamp((vh*.1-o.top)/Math.max(1,o.height-vh*.4)),c=clamp((vh*.45-z.top)/Math.max(1,z.height-vh*.55));
+ const pw=half-(half-narrow)*ease(s)+(half-narrow)*ease(c),io=1-clamp(s/.3);
+ $('#lIntro').style.opacity=io;
+ $('#lCenter').style.opacity=clamp((s-.7)/.3)*(1-clamp(c/.3));
+ const v=liveSrc,vw=v.videoWidth||v.naturalWidth,vh2=v.videoHeight||v.naturalHeight;
+ if(!vw||(v===liveVid&&v.readyState<2)){cx.fillStyle='#0e3a40';cx.fillRect(g,top,pw,H);cx.fillRect(g+W-pw,top,pw,H);return}
+ const sc=Math.max(W/vw,H/vh2),offX=(W-vw*sc)/2,offY=(H-vh2*sc)/2,sy=-offY/sc,sh=H/sc;
+ cx.drawImage(v,(half-pw-offX)/sc,sy,pw/sc,sh,g,top,pw,H);
+ cx.drawImage(v,(half-offX)/sc,sy,pw/sc,sh,g+W-pw,top,pw,H);
+ if(io>0){cx.fillStyle=`rgba(5,8,6,${.32*io})`;cx.fillRect(g,top,pw,H);cx.fillRect(g+W-pw,top,pw,H)}};
+
+/* one background colour for the page, fading between sections */
+const COL={off:'#fafaf7',n900:'#151a16',teal:'#062f34',grey:'#f3f4f3'};
+const secs=$$('main>section[data-bg]');let bgNow='';
+const paintBg=()=>{const line=innerHeight*.72;let key='off';
+ for(const s of secs){const r=s.getBoundingClientRect();if(r.top<=line&&r.bottom>innerHeight*.3){key=s.dataset.bg}}
+ if(key!==bgNow){bgNow=key;document.body.style.backgroundColor=COL[key]}};
+
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const wDesk=innerWidth>=1100;
+if(wDesk){addEventListener('resize',wLayout);wLayout()}
+if(window.gsap&&window.ScrollTrigger&&!reduce){
+ gsap.registerPlugin(ScrollTrigger);
+ let lenis=null;
+ if(window.Lenis){lenis=new Lenis({lerp:.09});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
+  $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();lenis.scrollTo(t)}}));}
+ let last=0;ScrollTrigger.create({start:0,end:'max',onUpdate:s=>{const y=s.scroll();$('#nav').classList.toggle('up',y>last&&y>200);last=y}});
+
+ /* 1 hero film → statement. The film shrinks in one continuous move straight into the square above the text */
+ gsap.from('#fHead>*',{yPercent:60,opacity:0,duration:1.4,ease:'expo.out',stagger:.12,delay:.3});
+ gsap.from('#fFoot',{opacity:0,duration:1.2,delay:.8});
+ const vw=()=>innerWidth,vh=()=>$('.i-stage').offsetHeight,sq=()=>innerWidth*(innerWidth<800?.28:.094);
+ const box=(l,t,w,h,r)=>({left:l,top:t,width:w,height:h,borderRadius:r});
+ let introP=0;
+ const it=gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:'#intro',start:'top top',end:'bottom bottom',scrub:.5,invalidateOnRefresh:true,onUpdate:s=>{introP=s.progress}}});
+ it.fromTo('#fHead>*:first-child',{x:0,opacity:1},{x:-90,opacity:0,duration:.04,immediateRender:false},0).fromTo('#fHead>*:last-child',{x:0,opacity:1},{x:90,opacity:0,duration:.04,immediateRender:false},0).to('#fFoot',{opacity:0,duration:.03},0)
+   .to('#iShade',{opacity:0,duration:.06},.3)
+   .fromTo('#iFilm',box(0,0,vw,vh,0),{...box(()=>(vw()-sq())/2,()=>vh()*.16,sq,sq,8),duration:.16,ease:'power2.inOut',immediateRender:false},.33)
+   .fromTo('.i-th',{opacity:0,scale:.7,y:40},{opacity:1,scale:1,y:0,duration:.1,stagger:.006,ease:'power2.out'},.39)
+   .to('#iStmt',{opacity:1,duration:.04},.45)
+   .to('#iBig .w',{color:'#050806',duration:.12,stagger:{amount:.1}},.47)
+   .fromTo('#iBtn',{opacity:0,y:12},{opacity:1,y:0,duration:.04},.6)
+   .to({},{duration:.36},.64);
+ /* the film plays with the first third of the scroll, then holds its last frame while it settles */
+ const caps=$$('.f-cap');let curT=0;
+ gsap.ticker.add(()=>{const p=introP;if(fv.duration){const target=clamp((p-.02)/.31)*(fv.duration-.1);curT+=(target-curT)*.18;if(Math.abs(fv.currentTime-curT)>.02&&!fv.seeking)fv.currentTime=curT}
+  caps.forEach(c=>c.classList.toggle('on',p>=+c.dataset.a&&p<+c.dataset.b))});
+
+ /* 2 how it works: the section slides up over the pinned statement, then pins and moves sideways */
+ const track=$('#track');
+ {const dist=()=>Math.max(0,track.scrollWidth-innerWidth);
+  gsap.to(track,{x:()=>-dist(),ease:'none',scrollTrigger:{trigger:'#procPin',start:'top top',end:()=>'+='+(dist()+innerHeight*.3),pin:true,scrub:.8,invalidateOnRefresh:true}})}
+
+ /* 3 what we offer: each service holds for part of the scroll, then one eased hand-over (no snapping) */
+ gsap.from('.w-head>*',{y:30,opacity:0,duration:1.2,ease:'expo.out',stagger:.08,scrollTrigger:{trigger:'.w-head',start:'top 85%'}});
+ if(wDesk){$('#wCar').style.height=`calc(100svh + ${W_U*85}svh)`;
+ let wRaw=0,wRawS=0;
+ ScrollTrigger.create({trigger:'#wCar',start:'top top',end:'bottom bottom',onUpdate:s=>{wRaw=s.progress*W_U}});
+ gsap.ticker.add(()=>{const d=wRaw-wRawS;if(Math.abs(d)>.0002){wRawS+=d*.2;wP=wMap(wRawS);wDraw()}});}
+
+ /* 5 product range: cards move sideways while the button stays in view */
+ const rt=$('#rTrack');
+ if(innerWidth>=800){const dist=()=>Math.max(0,rt.scrollWidth-innerWidth);
+  gsap.to(rt,{x:()=>-dist(),ease:'none',scrollTrigger:{trigger:'#rPin',start:'top top',end:()=>'+='+(dist()+innerHeight*.25),pin:true,scrub:.8,invalidateOnRefresh:true}})}
+ gsap.from('.r-head>*',{y:40,opacity:0,duration:1.2,ease:'expo.out',stagger:.08,scrollTrigger:{trigger:'.r-head',start:'top 85%'}});
+
+ /* 6 teams: title steps back while the cards drift past */
+ gsap.to('#tTitle',{opacity:.45,ease:'none',scrollTrigger:{trigger:'#tcards',start:'top 85%',end:'top 45%',scrub:true}});
+ $$('.tcard').forEach(c=>gsap.fromTo(c,{y:140},{y:-40,ease:'none',scrollTrigger:{trigger:c,start:'top bottom',end:'bottom top',scrub:true}}));
+
+ /* what we offer below 1100 (as Joby on phones): each picture grows as it reaches the middle of the screen */
+ if(!wDesk){const items=$$('.w-item').map(e=>({f:e.querySelector('figure'),i:e.querySelector('img'),t:e.querySelector('.t')}));
+  gsap.ticker.add(()=>{const vh=innerHeight;items.forEach(o=>{const r=o.f.getBoundingClientRect();if(r.bottom<-vh*.2||r.top>vh*1.2)return;
+   const c=r.top+r.height/2,k=clamp(1-Math.abs(c-vh*.5)/(vh*.62)),e=ease(k);
+   o.f.style.transform=`scale(${.62+.38*e})`;o.i.style.transform=`scale(${1.3-.3*e})`;
+   o.t.style.opacity=clamp(e*1.6-.35);o.t.style.transform=`translateY(${(1-e)*24}px)`})})}
+ gsap.from('.foot-cta>*',{y:30,opacity:0,duration:1.1,ease:'expo.out',stagger:.08,scrollTrigger:{trigger:'.foot',start:'top 70%'}});
+
+ gsap.ticker.add(drawLive);gsap.ticker.add(paintBg);
+ addEventListener('load',()=>{ScrollTrigger.refresh();wLayout()});
+} else {
+ fv.autoplay=true;fv.loop=true;fv.play().catch(()=>{});$('#iStmt').style.opacity=1;$$('.i-th').forEach(t=>t.style.opacity=1);
+ if(wDesk)$('#wCar').style.height=`calc(100svh + ${W_U*85}svh)`;
+ if(wDesk)addEventListener('scroll',()=>{const r=$('#wCar').getBoundingClientRect();wP=wMap(clamp(-r.top/Math.max(1,r.height-innerHeight))*W_U);wDraw()},{passive:true});
+ const loop=()=>{drawLive();paintBg();requestAnimationFrame(loop)};loop();
+}
+}
+</script>
